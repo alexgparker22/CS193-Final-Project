@@ -19,8 +19,8 @@ void main() {
                         }
                     }
                     int rating = Integer.parseInt(IO.readln("Enter Game Rating: "));
-                    int releaseYear = Integer.parseInt(IO.readln("Enter Release Year: "));
-                    games.add(new VideoGame(title, rating, releaseYear));
+                    int hoursPlayed = Integer.parseInt(IO.readln("Enter Hours Played: "));
+                    games.add(new VideoGame(title, rating, hoursPlayed));
                     IO.println("Game added!");
                 } catch (NumberFormatException e) {
                     IO.println("Invalid input.");
@@ -34,8 +34,8 @@ void main() {
                     if(g.getTitle().equalsIgnoreCase(game)) {
                         String newTitle = IO.readln("Enter New Title: ");
                         int newRating = Integer.parseInt(IO.readln("Enter New Rating: "));
-                        int newReleaseYear = Integer.parseInt(IO.readln("Enter New Release Year: "));
-                        g = new VideoGame(newTitle, newRating, newReleaseYear);
+                        int newHoursPlayed = Integer.parseInt(IO.readln("Enter New Hours Played: "));
+                        g = new VideoGame(newTitle, newRating, newHoursPlayed);
                         IO.println("Game updated!");
                         break;
                     }
@@ -59,14 +59,38 @@ void main() {
             }
             case "5": {
                 // Edit List
-                String listName = IO.readln("Enter List Name to Edit: ");
+                boolean added = false;
+                String listName = IO.readln("Enter List Name to Add Game to: ");
                 for(List list : lists) {
                     if(list.getName().equalsIgnoreCase(listName)) {
-                        String gameTitle = IO.readln("Enter Game Title to Add: ");
-                        for(VideoGame game : games) {
-                            if(game.getTitle().equalsIgnoreCase(gameTitle)) {
-                                list.addGame(game);
-                                IO.println("Game added to list!");
+                        String choose = IO.readln("1. Add Game\n2. Remove Game\n");
+                        switch(choose) {
+                            case "1": {
+                                // Add Game
+                                String gameTitle = IO.readln("Enter Game Title to Add: ");
+                                for(VideoGame game : games) {
+                                    if(game.getTitle().equalsIgnoreCase(gameTitle)) {
+                                        list.addGame(game);
+                                        IO.println("Game added to list!");
+                                        added = true;
+                                        break;
+                                    }
+                                }
+                                if(!added) {
+                                    IO.println("Game not found!");
+                                }
+                                break;
+                            }
+                            case "2": {
+                                // Remove Game
+                                String gameTitle = IO.readln("Enter Game Title to Remove: ");
+                                for(VideoGame game : list.getGames()) {
+                                    if(game.getTitle().equalsIgnoreCase(gameTitle)) {
+                                        list.getGames().remove(game);
+                                        IO.println("Game removed from list!");
+                                        break;
+                                    }
+                                }
                                 break;
                             }
                         }

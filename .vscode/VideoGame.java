@@ -1,12 +1,12 @@
 public class VideoGame {
     private String title;
     private int rating;
-    private int releaseYear;
+    private int hoursPlayed;
 
-    public VideoGame(String title, int rating, int releaseYear) {
+    public VideoGame(String title, int rating, int hoursPlayed) {
         this.title = title;
         this.rating = rating;
-        this.releaseYear = releaseYear;
+        this.hoursPlayed = hoursPlayed;
     }
 
     public String getTitle() {
@@ -17,8 +17,8 @@ public class VideoGame {
         return rating;
     }
 
-    public int getReleaseYear() {
-        return releaseYear;
+    public int getHoursPlayed() {
+        return hoursPlayed;
     }
 
     @Override
@@ -26,7 +26,7 @@ public class VideoGame {
         return "VideoGame{" +
                 "title='" + title + '\'' +
                 ", rating=" + rating +
-                ", releaseYear=" + releaseYear +
+                ", hoursPlayed=" + hoursPlayed +
                 '}';
     }
 }
