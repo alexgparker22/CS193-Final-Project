@@ -22,9 +22,6 @@ public class List {
 
     @Override
     public String toString() {
-        return "List{" +
-                "name='" + name + '\'' +
-                ", games=" + games +
-                '}';
+        return name + ": " + games.toString();
     }
 }

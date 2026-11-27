@@ -2,11 +2,28 @@ public class VideoGame {
     private String title;
     private int rating;
     private int hoursPlayed;
+    private String review;
 
     public VideoGame(String title, int rating, int hoursPlayed) {
         this.title = title;
         this.rating = rating;
         this.hoursPlayed = hoursPlayed;
+        review = "";
+    }
+
+    public void setReview(String review) {
+        this.review = review;
+    }
+
+    public void setRating(int rating) {
+        this.rating = rating;
+    }
+    public void setHoursPlayed(int hoursPlayed) {
+        this.hoursPlayed = hoursPlayed;
+    }
+    
+    public String getReview() {
+        return review;
     }
 
     public String getTitle() {
@@ -23,10 +40,9 @@ public class VideoGame {
 
     @Override
     public String toString() {
-        return "VideoGame{" +
-                "title='" + title + '\'' +
-                ", rating=" + rating +
-                ", hoursPlayed=" + hoursPlayed +
-                '}';
+        return  title +
+                ": " + rating + "/10, " +
+                hoursPlayed + " hours played" +
+                (review != null && !review.isEmpty() ? ", Review: " + review : "");
     }
 }
