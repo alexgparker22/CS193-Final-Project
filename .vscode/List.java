@@ -1,5 +1,6 @@
 import java.util.*;
-public class List {
+import java.io.*;
+public class List implements Serializable {
     private String name;
     private ArrayList<VideoGame> games;
 
