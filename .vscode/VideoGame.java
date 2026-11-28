@@ -1,4 +1,6 @@
-public class VideoGame {
+import java.io.*;
+import java.util.*;
+public class VideoGame implements Serializable {
     private String title;
     private int rating;
     private int hoursPlayed;
@@ -21,7 +23,7 @@ public class VideoGame {
     public void setHoursPlayed(int hoursPlayed) {
         this.hoursPlayed = hoursPlayed;
     }
-    
+
     public String getReview() {
         return review;
     }

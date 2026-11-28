@@ -6,16 +6,24 @@ void main() {
     boolean running = true;
 
     while(running) {
-        String choice = IO.readln("1. Add Game\n2. Edit Game\n3. View Games\n4. Add List\n5. Edit List\n6. View List\n7. View List Stats\n8. Exit\n");
+        String choice = IO.readln("1. Add Game\n2. Edit Game\n3. View Games\n4. Add List\n5. Edit List\n6. View List\n7. View List Stats\n8. Save/Load\n9. Exit\n");
         switch(choice) {
             case "1": {
                 // Add Game
                 try {
-                    String title = IO.readln("Enter Game Title: ");
-                    for(VideoGame game : games) {
-                        if(game.getTitle().equalsIgnoreCase(title)) {
-                            IO.println("Game already exists!");
-                            return;
+                    String title;
+                    while(true) {
+                        boolean gameExists = false;
+                        title = IO.readln("Enter Game Title: ");
+                        for(VideoGame game : games) {
+                            if(game.getTitle().equalsIgnoreCase(title)) {
+                                IO.println("Game already exists!");
+                                gameExists = true;
+                                break;
+                            }
+                        }
+                        if(!gameExists) {
+                            break;
                         }
                     }
                     while(true) {
@@ -76,8 +84,18 @@ void main() {
             case "4": {
                 // Add List
                 String listName = IO.readln("Enter List Name: ");
-                lists.add(new List(listName));
-                IO.println("List added!");
+                boolean listExists = false;
+                for(List list : lists) {
+                    if(list.getName().equalsIgnoreCase(listName)) {
+                        IO.println("List already exists!");
+                        listExists = true;
+                        break;
+                    }
+                }
+                if(!listExists) {
+                    lists.add(new List(listName));
+                    IO.println("List added!");
+                }
                 break;
             }
             case "5": {
@@ -97,6 +115,17 @@ void main() {
                                         break;
                                     }
                                     boolean gameFound = false;
+                                    //if the game is already in the list, don't add it again
+                                    for(VideoGame game : list.getGames()) {
+                                        if(game.getTitle().equalsIgnoreCase(gameTitle)) {
+                                            IO.println("Game already in the list!");
+                                            gameFound = true;
+                                            break;
+                                        }
+                                    }
+                                    if(gameFound) {
+                                        continue;
+                                    }
                                     for(VideoGame game : games) {
                                         if(game.getTitle().equalsIgnoreCase(gameTitle)) {
                                             list.addGame(game);
@@ -184,6 +213,48 @@ void main() {
                 break;
             }
             case "8": {
+                //save/load
+                String choose = IO.readln("1. Save\n2. Load\n");
+                switch(choose) {
+                    case "1": {
+                        //Save
+                        String fileName = IO.readln("Enter file name to save: ");
+                        try {
+                            ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileName));
+                            out.writeObject(games);
+                            out.writeObject(lists);
+                            out.close();
+                            IO.println("Data saved to " + fileName);
+                        } catch (IOException e) {
+                            IO.println("Error saving data: " + e.getMessage());
+                            break;
+                        }
+                        break;
+                    }
+                    case "2": {
+                        //Load
+                        String fileName = IO.readln("Enter file name to load: ");
+                        try {
+                            ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName));
+                            games = (ArrayList<VideoGame>) in.readObject();
+                            lists = (ArrayList<List>) in.readObject();
+                            in.close();
+                            IO.println("Data loaded from " + fileName);
+                        } catch (IOException e) {
+                            IO.println("Error loading data: " + e.getMessage());
+                            break;
+                        } catch (ClassCastException e) {
+                            IO.println("Error loading data: " + e.getMessage());
+                            break;
+                        } catch (ClassNotFoundException e) {
+                            IO.println("Error loading data: " + e.getMessage());
+                            break;
+                        }
+                    }
+                }
+                break;
+            }
+            case "9": {
                 running = false;
                 break;
             }
