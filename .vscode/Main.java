@@ -9,9 +9,10 @@ void main() {
         String choice = IO.readln("1. Add Game\n2. Edit Game\n3. View Games\n4. Add List\n5. Edit List\n6. View List\n7. View List Stats\n8. Save/Load\n9. Exit\n");
         switch(choice) {
             case "1": {
-                // Add Game
+                //Add Game
                 try {
                     String title;
+                    //Ask until game is unique
                     while(true) {
                         boolean gameExists = false;
                         title = IO.readln("Enter Game Title: ");
@@ -27,6 +28,7 @@ void main() {
                         }
                     }
                     while(true) {
+                        //Ask until game rating is valid
                         String ratingInput = IO.readln("Enter Game Rating Out of Ten: ");
                         try {
                             int rating = Integer.parseInt(ratingInput);
@@ -35,17 +37,21 @@ void main() {
                                 continue;
                             }
                             int hoursPlayed = Integer.parseInt(IO.readln("Enter Hours Played: "));
+                            if(hoursPlayed < 0) {
+                                IO.println("Hours played cannot be negative.");
+                                continue;
+                            }
                             games.add(new VideoGame(title, rating, hoursPlayed));
-                            // Add review if user wants to
+                            //Add review if user wants to
                             String addReview = IO.readln("Would you like to add a review? (yes/no): ");
                             if(addReview.equalsIgnoreCase("yes")) {
                                 String review = IO.readln("Enter your review: ");
                                 games.get(games.size() - 1).setReview(review);
                             }
                             IO.println("Game added!");
-                            break; // Exit the loop after successful addition
+                            break;
                         } catch (NumberFormatException e) {
-                            IO.println("Invalid input. Please enter a valid number for rating.");
+                            IO.println("Invalid input. Please enter a valid number.");
                         }
                     }
                 } catch (NumberFormatException e) {
@@ -54,7 +60,7 @@ void main() {
                 break;
             }
             case "2": {
-                // Edit Game
+                //Edit Game
                 String game = IO.readln("Enter Game Title to Edit: ");
                 for(VideoGame g : games) {
                     if(g.getTitle().equalsIgnoreCase(game)) {
@@ -75,14 +81,14 @@ void main() {
                 break;
             }
             case "3": {
-                // View Games
+                //View Games
                 for(VideoGame game : games) {
                     IO.println(game.toString());
                 }
                 break;
             }
             case "4": {
-                // Add List
+                //Add List
                 String listName = IO.readln("Enter List Name: ");
                 boolean listExists = false;
                 for(List list : lists) {
@@ -99,7 +105,7 @@ void main() {
                 break;
             }
             case "5": {
-                // Edit List
+                //Edit List
                 boolean listExists = false;
                 String listName = IO.readln("Enter List Name to Add Game to: ");
                 for(List list : lists) {
@@ -108,7 +114,7 @@ void main() {
                         String choose = IO.readln("1. Add Game\n2. Remove Game\n");
                         switch(choose) {
                             case "1": {
-                                // Add Game until user says stop
+                                //Add Game until user says stop
                                 while(true) {
                                     String gameTitle = IO.readln("Enter Game Title to Add (or type 'stop' to finish): ");
                                     if(gameTitle.equalsIgnoreCase("stop")) {
@@ -126,6 +132,7 @@ void main() {
                                     if(gameFound) {
                                         continue;
                                     }
+                                    //Add game if it exists
                                     for(VideoGame game : games) {
                                         if(game.getTitle().equalsIgnoreCase(gameTitle)) {
                                             list.addGame(game);
@@ -141,7 +148,7 @@ void main() {
                                 break;
                             }
                             case "2": {
-                                // Remove Game until user says stop
+                                //Remove Game until user says stop
                                 while(true) {
                                     String gameTitle = IO.readln("Enter Game Title to Remove (or type 'stop' to finish): ");
                                     if(gameTitle.equalsIgnoreCase("stop")) {
@@ -171,7 +178,7 @@ void main() {
                 break;
             }
             case "6": {
-                // View List
+                //View List
                 boolean found = false;
                 String listName = IO.readln("Enter List Name to View: ");
                 for(List list : lists) {
@@ -213,7 +220,7 @@ void main() {
                 break;
             }
             case "8": {
-                //save/load
+                //Save/Load
                 String choose = IO.readln("1. Save\n2. Load\n");
                 switch(choose) {
                     case "1": {
@@ -255,6 +262,8 @@ void main() {
                 break;
             }
             case "9": {
+                //Exit
+                IO.println("Exiting");
                 running = false;
                 break;
             }
