@@ -4,7 +4,7 @@ void main() {
     ArrayList<VideoGame> games = new ArrayList<VideoGame>();
     ArrayList<List> lists = new ArrayList<List>();
     boolean running = true;
-
+    IO.println("Welcome to Videogame Locker! Press a number and then enter to select an option.");
     while(running) {
         String choice = IO.readln("1. Add Game\n2. Edit Game\n3. View Games\n4. Add List\n5. Edit List\n6. View List\n7. View List Stats\n8. Save/Load\n9. Exit\n");
         switch(choice) {
