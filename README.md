@@ -27,6 +27,7 @@ Welcome to Videogame Locker! Press a number and then enter to select an option.
 8. Save/Load
 9. Exit
 1
+
 Enter Game Title: Overwatch
 Enter Game Rating Out of Ten: 9
 Enter Hours Played: 9
