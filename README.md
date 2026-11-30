@@ -26,13 +26,19 @@ Welcome to Videogame Locker! Press a number and then enter to select an option.
 7. View List Stats
 8. Save/Load
 9. Exit
+
 1
 
 Enter Game Title: Overwatch
+
 Enter Game Rating Out of Ten: 9
+
 Enter Hours Played: 9
+
 Would you like to add a review? (yes/no): no
+
 Game added!
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -42,13 +48,21 @@ Game added!
 7. View List Stats
 8. Save/Load
 9. Exit
+    
 1
+
 Enter Game Title: minecraft
+
 Enter Game Rating Out of Ten: 9
+
 Enter Hours Played: 888
+
 Would you like to add a review? (yes/no): yes
+
 Enter your review: good game
+
 Game added!
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -58,9 +72,13 @@ Game added!
 7. View List Stats
 8. Save/Load
 9. Exit
+    
 4
+
 Enter List Name: multiplayer
+
 List added!
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -70,16 +88,26 @@ List added!
 7. View List Stats
 8. Save/Load
 9. Exit
+    
 5
+
 Enter List Name to Add Game to: multiplayer
+
 1. Add Game
 2. Remove Game
+   
 1
+
 Enter Game Title to Add (or type 'stop' to finish): overwatch
+
 Game added to list!
+
 Enter Game Title to Add (or type 'stop' to finish): minecraft
+
 Game added to list!
+
 Enter Game Title to Add (or type 'stop' to finish): stop
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -89,9 +117,13 @@ Enter Game Title to Add (or type 'stop' to finish): stop
 7. View List Stats
 8. Save/Load
 9. Exit
+    
 6
+
 Enter List Name to View: multiplayer
+
 multiplayer: [Overwatch: 9/10, 9 hours played, minecraft: 9/10, 888 hours played, Review: good game]
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -101,47 +133,71 @@ multiplayer: [Overwatch: 9/10, 9 hours played, minecraft: 9/10, 888 hours played
 7. View List Stats
 8. Save/Load
 9. Exit
+    
 7
+
 Enter List Name to View Stats: multiplayer
+
 List: multiplayer
+
 Total Games: 2
+
 Total Hours Played: 897
+
 Average Hours Played: 448.5
+
 Average Rating: 9.0
+
 1. Add Game
-2. Edit Game
-3. View Games
-4. Add List
-5. Edit List
-6. View List
-7. View List Stats
-8. Save/Load
-9. Exit
+3. Edit Game
+4. View Games
+5. Add List
+6. Edit List
+7. View List
+8. View List Stats
+9. Save/Load
+10. Exit
+
 8
+
 1. Save
 2. Load
+
 1
+
 Enter file name to save: Games
+
 Data saved to Games
+
 1. Add Game
-2. Edit Game
-3. View Games
-4. Add List
-5. Edit List
-6. View List
-7. View List Stats
-8. Save/Load
-9. Exit
+3. Edit Game
+4. View Games
+5. Add List
+6. Edit List
+7. View List
+8. View List Stats
+9. Save/Load
+10. Exit
+    
 5
+
 Enter List Name to Add Game to: multiplayer
+
 1. Add Game
 2. Remove Game
+   
 2
+
 Enter Game Title to Remove (or type 'stop' to finish): overwatch
+
 Game removed from list!
+
 Enter Game Title to Remove (or type 'stop' to finish): minecraft
+
 Game removed from list!
+
 Enter Game Title to Remove (or type 'stop' to finish): stop
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -151,9 +207,13 @@ Enter Game Title to Remove (or type 'stop' to finish): stop
 7. View List Stats
 8. Save/Load
 9. Exit
+
 6
+
 Enter List Name to View: multiplayer
+
 multiplayer: []
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -163,12 +223,18 @@ multiplayer: []
 7. View List Stats
 8. Save/Load
 9. Exit
+
 8
+
 1. Save
 2. Load
+
 2
+
 Enter file name to load: Games
+
 Data loaded from Games
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -178,9 +244,13 @@ Data loaded from Games
 7. View List Stats
 8. Save/Load
 9. Exit
+
 6
+
 Enter List Name to View: multiplayer
+
 multiplayer: [Overwatch: 9/10, 9 hours played, minecraft: 9/10, 888 hours played, Review: good game]
+
 1. Add Game
 2. Edit Game
 3. View Games
@@ -190,7 +260,9 @@ multiplayer: [Overwatch: 9/10, 9 hours played, minecraft: 9/10, 888 hours played
 7. View List Stats
 8. Save/Load
 9. Exit
+
 9
+
 Exiting
 
 Checkboxes
