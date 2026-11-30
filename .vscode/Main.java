@@ -1,4 +1,4 @@
-import java.lang.io.*;
+import java.io.*;
 import java.util.*;
 void main() {
     ArrayList<VideoGame> games = new ArrayList<VideoGame>();
